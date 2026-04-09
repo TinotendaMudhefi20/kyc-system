@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ApplicantStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum DocumentType {
+  ID_CARD
+  PASSPORT
+  PROOF_OF_RESIDENCE
+  PAYSLIP
+  BANK_STATEMENT
+}
+
+enum DocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Applicant {
+  id           String          @id @default(uuid())
+  fullName     String
+  email        String          @unique
+  phone        String
+  nationalId   String          @unique
+  loanAmount   Decimal
+  loanPurpose  String
+  otpCode      String?
+  otpExpiresAt DateTime?
+  otpVerified  Boolean         @default(false)
+  status       ApplicantStatus @default(PENDING)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  documents    Document[]
+}
+
+model Document {
+  id                 String         @id @default(uuid())
+  applicantId        String
+  applicant          Applicant      @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+  documentType       DocumentType
+  fileName           String
+  filePath           String
+  fileUrl            String
+  verificationStatus DocumentStatus @default(PENDING)
+  reviewNotes        String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+}

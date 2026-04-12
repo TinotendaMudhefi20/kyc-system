@@ -155,7 +155,7 @@ npm run start:dev
 
 ---
 
-### 3️⃣ Frontend Setup
+###  Frontend Setup
 
 run cmd
 

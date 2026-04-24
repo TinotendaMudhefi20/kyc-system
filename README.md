@@ -155,7 +155,11 @@ npm run start:dev
 
 ---
 
+<<<<<<< HEAD
 ###  Frontend Setup
+=======
+### 3️⃣ Frontend Setup
+>>>>>>> 9914942 (Clean repo and update README)
 
 run cmd
 
